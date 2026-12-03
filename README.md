@@ -43,3 +43,12 @@ The system prompt fixes today at 2025-10-31, turns "last week" / "this month" in
 3. `npm install && npm run dev`, then POST `{ "messages": [{ "role": "user", "content": "Which parkas had the most returns from Sept 1 through last Sunday?" }] }` to `/api/chat`.
 
 Example questions come from `data/report_requests_oct27.csv` (Merchant Question column).
+
+## Dashboard (app/dashboard/page.tsx)
+Open /dashboard. Type a question or click an example chip. The page posts to /api/chat with useChat and draws each tool result as a chart (Recharts):
+- Returns by product: bar chart plus a table, to compare products side by side with exact counts.
+- Units sold by product: bar chart plus a table.
+- Revenue over time: line chart, to show the trend by week.
+- Orders, average order value, return rate, repeat customer rate: metrics cards, one number for the range.
+
+While a tool call streams, a skeleton card (Drawing your chart...) shows in its place. Data source: data/orders.csv through lib/tools.ts.
