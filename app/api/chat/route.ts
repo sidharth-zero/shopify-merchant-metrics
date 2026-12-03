@@ -22,9 +22,30 @@ function writeCall(ds: DataStreamWriter, id: string, toolName: string, args: unk
   ds.write(formatDataStreamPart("tool_result", { toolCallId: id, result }));
 }
 
-async function answerWithModel(ds: DataStreamWriter, messages: any[]) {
+const GATEWAY_MODEL = process.env.GATEWAY_CHAT_MODEL ?? "openai/gpt-4o-mini";
+
+function pickModels(oidcToken: string | null) {
+  const models = [];
+  if (oidcToken) models.push(createOpenRouter({ apiKey: oidcToken, baseURL: "https://ai-gateway.vercel.sh/v1" })(GATEWAY_MODEL));
+  models.push(openrouter(process.env.OPENROUTER_CHAT_MODEL ?? "nvidia/nemotron-3.5-super-vl:free"));
+  return models;
+}
+
+async function answerWithModels(ds: DataStreamWriter, messages: any[], oidcToken: string | null) {
+  let lastError: unknown;
+  for (const model of pickModels(oidcToken)) {
+    try {
+      return await answerWithModel(ds, messages, model);
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  throw lastError;
+}
+
+async function answerWithModel(ds: DataStreamWriter, messages: any[], model: Parameters<typeof generateText>[0]["model"]) {
   const out = await generateText({
-    model: openrouter(process.env.OPENROUTER_CHAT_MODEL ?? "nvidia/nemotron-3.5-super-vl:free"),
+    model,
     system: SYSTEM,
     messages,
     tools: merchantTools,
@@ -50,11 +71,13 @@ async function answerWithRules(ds: DataStreamWriter, question: string) {
 export async function POST(req: Request) {
   const { messages } = await req.json();
   const question = String(messages.at(-1)?.content ?? "");
+  const oidcToken = req.headers.get("x-vercel-oidc-token") ?? process.env.VERCEL_OIDC_TOKEN ?? null;
   return createDataStreamResponse({
     execute: async (ds) => {
       try {
-        await answerWithModel(ds, messages);
-      } catch {
+        await answerWithModels(ds, messages, oidcToken);
+      } catch (e) {
+        console.error("model unavailable, using rules", e instanceof Error ? e.message : e);
         await answerWithRules(ds, question);
       }
       ds.write(formatDataStreamPart("finish_message", { finishReason: "stop" }));
