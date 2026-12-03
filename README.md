@@ -39,7 +39,7 @@ The system prompt fixes today at 2025-10-31, turns "last week" / "this month" in
 
 ### Setup
 1. Create a key at openrouter.ai (Settings > Keys).
-2. `cp .env.example .env.local` and set `OPENROUTER_API_KEY` (and `OPENROUTER_MODEL` if you want another free model). `.env.local` is git-ignored; the key is read only on the server.
+2. `cp .env.example .env.local` and set `OPENROUTER_API_KEY` (and `OPENROUTER_CHAT_MODEL` if you want another free model). `.env.local` is git-ignored; the key is read only on the server.
 3. `npm install && npm run dev`, then POST `{ "messages": [{ "role": "user", "content": "Which parkas had the most returns from Sept 1 through last Sunday?" }] }` to `/api/chat`.
 
 Example questions come from `data/report_requests_oct27.csv` (Merchant Question column).
@@ -56,7 +56,7 @@ While a tool call streams, a skeleton card (Drawing your chart...) shows in its 
 ## Live deploy (stage 4)
 Claude Code deployment instruction, quoted:
 
-> Deploy this repo, shopify-merchant-metrics, to Vercel with the Vercel CLI. Link it to the existing Vercel project of the same name, confirm OPENROUTER_API_KEY and OPENROUTER_MODEL exist in Production env with vercel env ls, never print the key, run vercel --prod, then open the /dashboard URL without signing in and ask it the winter jacket returns question. Quote this instruction in the README.
+> Deploy this repo, shopify-merchant-metrics, to Vercel with the Vercel CLI. Link it to the existing Vercel project of the same name, confirm OPENROUTER_API_KEY and OPENROUTER_CHAT_MODEL exist in Production env with vercel env ls, never print the key, run vercel --prod, then open the /dashboard URL without signing in and ask it the winter jacket returns question. Quote this instruction in the README.
 
 Deployment Protection is off so /dashboard opens without signing in. Vague or missing dates use the team default range: the last 30 days ending 2025-10-26.
 
