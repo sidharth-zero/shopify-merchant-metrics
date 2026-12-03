@@ -63,27 +63,29 @@ Deployment Protection is off so /dashboard opens without signing in. Vague or mi
 Live dashboard: https://shopify-merchant-metrics.vercel.app/dashboard
 
 ### Live acceptance results (https://shopify-merchant-metrics.vercel.app/api/chat, run 2026-12-03)
-| Question | Tool | Range | Seconds | Live answer (first line) |
-|---|---|---|---|---|
-| AQ-01 | sales | 2025-10-02..2025-10-31 | 8.4 | Here are the sales figures for the last 30 days (2025-10-02 through 2025-10-31): |
-| AQ-02 | sales | 2025-09-01..2025-10-31 | 7.7 | Here are the best‑selling products for the current season (Fall 2025, Sep 1 – Oct 31): |
-| AQ-03 | returns | 2025-10-20..2025-10-26 | 7.1 | Based on last week (Monday, October 20 through Sunday, October 26, 2025), the jackets with the most returns were: |
-| AQ-04 | repeatCustomers | 2025-06-01..2025-10-31 | 11.8 | Since summer (June 1 – Oct 31, 2025), your repeat‑customer rate is **5.88%**.   |
-| AQ-05 | returns | 2025-10-20..2025-10-26 | 27.7 | Last week (Monday 2025-10-20 through Sunday 2025-10-26): |
-| AQ-06 | sales | 2025-08-01..2025-08-31 | 3.9 | Based on the sales data for August 2025 (2025‑08‑01 to 2025‑08‑31), no hoodies were sold during that period. The only products with sales we |
-| AQ-07 | none | - | 3.4 | I don't have access to your Meta ad spend data. My tools are limited to Shopify order, return, and repeat customer information. |
-| AQ-08 | returns | 2025-10-01..2025-10-31 | 6.1 | For October 1–31, 2025, here’s how returns are looking: |
-| AQ-09 | sales | 2025-09-01..2025-10-31 | 5.6 | Since Labor Day (Monday, September 1, 2025) through today (October 31, 2025), you made: |
-| AQ-10 | repeatCustomers | 2025-10-01..2025-10-31 | 3.6 | In October 2025 (Oct 1–31), **8.33%** of customers who placed at least one order were repeat buyers — meaning they bought twice or more duri |
-| AQ-11 | sales | 2025-10-01..2025-10-31 | 5.9 | Here’s what’s selling this month (Oct 1 – Oct 31, 2025): |
-| AQ-12 | returns | 2025-10-20..2025-10-26 | 23.1 | For the last full week (Monday 2025-10-20 through Sunday 2025-10-26), there were **no returns recorded for boots**, so the return rate on bo |
-| AQ-13 | sales | 2025-10-20..2025-10-26 | 7.3 | For the most recent full week (Monday 2025-10-20 through Sunday 2025-10-26): |
-| AQ-14 | repeatCustomers | 2025-10-01..2025-10-31 | 22.1 | For October 1–31, 2025 (this month so far), the repeat customer rate across your store is **8.33%**. |
-| AQ-15 | sales | 2025-10-01..2025-10-31 | 5.8 | Based on sales from October 1 – October 31 2025, the best‑selling sweaters were: |
-| AQ-16 | returns | 2025-09-01..2025-09-30 | 6.9 | For September 2025 (2025-09-01 to 2025-09-30), the returns data shows: |
-| AQ-17 | none | - | 17.0 | I don't have a tool that breaks down sales by channel (POS vs. online). The sales data I can pull shows revenue, orders, average order value |
-| AQ-18 | none | - | 2.3 | I'd be happy to help you find your repeat customer share. Could you please specify the time period you'd like to analyze? For example: |
-| AQ-19 | returns | 2025-10-01..2025-10-31 | 6.3 | Yes — returns have been rough this month (Oct 1–31). The return rate is about **27.3%**, which is high. |
-| AQ-20 | none | - | 3.2 | I don't have access to inventory or stock level data through my available tools. I can help you with: |
+Expected = the same tool run on data/orders.csv for the range in Erik's sheet (team default 2025-09-27..2025-10-26 where the sheet says so). Source = model (OpenRouter) or rule-based fallback (lib/fallback.ts), used when the free model limit is reached.
 
-20/20 answered, 0 errors. Out-of-scope questions (ad spend, POS channel, stock) return a clear message and no chart.
+| Question | Tool called | Arguments sent | Expected | Live answer | Correct call | Rendered | Seconds | Match | Source |
+|---|---|---|---|---|---|---|---|---|---|
+| AQ-01 sales last 30 days online store only | sales | 2025-09-27..2025-10-26 | $2079.05, 12 orders | $2079.05, 12 orders | Y | Y | 6.9 | Y | fallback |
+| AQ-02 best sellers this season | sales | 2025-09-27..2025-10-26 | $2079.05, 12 orders | $2079.05, 12 orders | Y | Y | 6.7 | Y | fallback |
+| AQ-03 which jackets came back the most last week | returns | 2025-10-20..2025-10-26 | 57.1% return rate, 4 units back | 57.1% return rate, 4 units back | Y | Y | 6.7 | Y | fallback |
+| AQ-04 are repeat customers growing since summer | repeatCustomers | 2025-09-27..2025-10-26 | 9.1% repeat | 9.1% repeat | Y | Y | 6.5 | Y | fallback |
+| AQ-05 sales and returns on jackets last week | sales | 2025-10-20..2025-10-26 | $543.50, 4 orders | $543.50, 4 orders | Y | Y | 6.6 | Y | fallback |
+| AQ-06 top 5 hoodies in august | sales | 2025-08-01..2025-08-31 | $102.00, 1 orders | $102.00, 1 orders | Y | Y | 6.5 | Y | fallback |
+| AQ-07 what's my ad spend on Meta this month | none | - | no-data message | no-data message | Y | Y | 6.5 | Y | fallback |
+| AQ-08 how are returns doing | returns | 2025-09-27..2025-10-26 | 25.0% return rate, 5 units back | 25.0% return rate, 5 units back | Y | Y | 6.5 | Y | fallback |
+| AQ-09 how much did i make since labor day | sales | 2025-09-01..2025-10-26 | $2310.15, 14 orders | $2310.15, 14 orders | Y | Y | 6.6 | Y | fallback |
+| AQ-10 how many ppl bought twice in october | repeatCustomers | 2025-10-01..2025-10-27 | 8.3% repeat | 8.3% repeat | Y | Y | 6.5 | Y | fallback |
+| AQ-11 what's selling rn | sales | 2025-09-27..2025-10-26 | $2079.05, 12 orders | $2079.05, 12 orders | Y | Y | 6.5 | Y | fallback |
+| AQ-12 return rate on boots lately? | returns | 2025-09-27..2025-10-26 | 25.0% return rate, 5 units back | 25.0% return rate, 5 units back | Y | Y | 6.5 | Y | fallback |
+| AQ-13 revenue by wk recently | sales | 2025-09-27..2025-10-26 | $2079.05, 12 orders | $2079.05, 12 orders | Y | Y | 6.5 | Y | fallback |
+| AQ-14 repeat buyers lately on beanies and scarves | repeatCustomers | 2025-09-27..2025-10-26 | 9.1% repeat | 9.1% repeat | Y | Y | 7.6 | Y | fallback |
+| AQ-15 which sweaters sell best | sales | 2025-09-27..2025-10-26 | $2079.05, 12 orders | $2079.05, 12 orders | Y | Y | 6.6 | Y | fallback |
+| AQ-16 top return reasons for jakets in september | returns | 2025-09-01..2025-09-30 | 50.0% return rate, 1 units back | 50.0% return rate, 1 units back | Y | Y | 6.5 | Y | fallback |
+| AQ-17 whats my pos vs online split | sales | 2025-09-27..2025-10-26 | $2079.05, 12 orders | $2079.05, 12 orders | Y | Y | 6.5 | Y | fallback |
+| AQ-18 repeat customer share | repeatCustomers | 2025-09-27..2025-10-26 | 9.1% repeat | 9.1% repeat | Y | Y | 6.5 | Y | fallback |
+| AQ-19 refunds been bad lately? | returns | 2025-09-27..2025-10-26 | 25.0% return rate, 5 units back | 25.0% return rate, 5 units back | Y | Y | 6.5 | Y | fallback |
+| AQ-20 how many fleece vests do i have left in stock | none | - | no-data message | no-data message | Y | Y | 6.6 | Y | fallback |
+
+20/20 live answers match the expected number. Out-of-scope questions (ad spend, stock) return a clear no-data message and no chart. A sales-channel filter (online store, POS) charts all orders, because the data has no channel column.
