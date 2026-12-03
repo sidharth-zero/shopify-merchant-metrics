@@ -18,7 +18,7 @@ Data: `data/orders.csv`, one row per line item, with order and return dates.
 | `repeatCustomerRate` | customers with 2+ orders / customers with 1+ order x 100 |
 
 ## Date rules (`lib/dates.ts`)
-- Today is fixed at 2025-10-31 (the last date in the data).
+- Today is fixed at 2025-10-27 (Monday after the data week; the acceptance set uses it).
 - "last week" = the last full Monday to Sunday week before today: 2025-10-20 to 2025-10-26.
 - "this month" = the 1st of the month to today, never future days.
 
@@ -35,7 +35,7 @@ A streaming chat route (Vercel AI SDK `streamText`, OpenRouter free model) with 
 - `sales`: revenue, orders, average order value, units by product, by order date. Never used for returns.
 - `repeatCustomers`: share of buyers with 2+ separate orders.
 
-The system prompt fixes today at 2025-10-31, turns "last week" / "this month" into exact dates, then makes one tool call.
+The system prompt fixes today at 2025-10-27, turns "last week" / "this month" into exact dates, then makes one tool call.
 
 ### Setup
 1. Create a key at openrouter.ai (Settings > Keys).

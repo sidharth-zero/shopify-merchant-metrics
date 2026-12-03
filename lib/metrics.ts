@@ -39,3 +39,14 @@ export function repeatCustomerRate(items: LineItem[], start: string, end: string
   const repeat = [...orders.values()].filter((s) => s.size >= 2).length;
   return all === 0 ? 0 : (repeat / all) * 100;
 }
+
+const mondayOf = (d: string) => {
+  const t = new Date(`${d}T00:00:00Z`);
+  return new Date(t.getTime() - ((t.getUTCDay() + 6) % 7) * 86_400_000).toISOString().slice(0, 10);
+};
+
+export function revenueByWeek(items: LineItem[], start: string, end: string): { week: string; revenue: number }[] {
+  const weeks: Record<string, number> = {};
+  for (const i of ordered(items, start, end)) weeks[mondayOf(i.orderDate)] = (weeks[mondayOf(i.orderDate)] ?? 0) + i.lineTotal;
+  return Object.entries(weeks).sort(([a], [b]) => a.localeCompare(b)).map(([week, revenue]) => ({ week, revenue: Math.round(revenue * 100) / 100 }));
+}

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { loadOrders } from "../lib/orders";
 import { resolveDates } from "../lib/dates";
-import { orderCount, totalRevenue, repeatCustomerRate } from "../lib/metrics";
+import { orderCount, totalRevenue, repeatCustomerRate, revenueByWeek } from "../lib/metrics";
 
 const items = loadOrders(join(__dirname, "..", "data", "orders.csv"));
 
@@ -12,7 +12,7 @@ test("last week is the Monday to Sunday before today", () => {
 });
 
 test("this month ends today", () => {
-  assert.deepEqual(resolveDates("this month"), { start: "2025-10-01", end: "2025-10-31" });
+  assert.deepEqual(resolveDates("this month"), { start: "2025-10-01", end: "2025-10-27" });
 });
 
 test("metrics read every row", () => {
@@ -20,4 +20,11 @@ test("metrics read every row", () => {
   assert.ok(orderCount(items, "2025-05-01", "2025-10-31") > 0);
   assert.ok(totalRevenue(items, "2025-05-01", "2025-10-31") > 0);
   assert.ok(repeatCustomerRate(items, "2025-05-01", "2025-10-31") >= 0);
+});
+
+test("revenueByWeek sums to total revenue", () => {
+  const items = loadOrders();
+  const weeks = revenueByWeek(items, "2025-09-27", "2025-10-26");
+  const sum = weeks.reduce((s, w) => s + w.revenue, 0);
+  assert.ok(Math.abs(sum - totalRevenue(items, "2025-09-27", "2025-10-26")) < 0.05);
 });

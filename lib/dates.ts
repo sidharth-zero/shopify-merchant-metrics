@@ -1,4 +1,4 @@
-export const TODAY = "2025-10-31";
+export const TODAY = "2025-10-27";
 
 export interface DateRange { start: string; end: string }
 
@@ -12,3 +12,5 @@ export function resolveDates(phrase: "last week" | "this month", today = TODAY):
   const thisMonday = addDays(t, -sinceMonday);
   return { start: iso(addDays(thisMonday, -7)), end: iso(addDays(thisMonday, -1)) };
 }
+
+export const DEFAULT_RANGE: DateRange = { start: "2025-09-27", end: "2025-10-26" };

@@ -1,7 +1,7 @@
 import { tool } from "ai";
 import { z } from "zod";
 import { loadOrders } from "./orders";
-import { averageOrderValue, orderCount, repeatCustomerRate, returnRate, returnsByProduct, totalRevenue, unitsSoldByProduct } from "./metrics";
+import { averageOrderValue, revenueByWeek, orderCount, repeatCustomerRate, returnRate, returnsByProduct, totalRevenue, unitsSoldByProduct } from "./metrics";
 
 const range = z.object({
   startDate: z.string().describe("Exact start date, YYYY-MM-DD, inclusive"),
@@ -29,6 +29,7 @@ export const merchantTools = {
         orders: orderCount(items, startDate, endDate),
         averageOrderValue: averageOrderValue(items, startDate, endDate),
         unitsByProduct: unitsSoldByProduct(items, startDate, endDate),
+        revenueByWeek: revenueByWeek(items, startDate, endDate),
       };
     },
   }),
