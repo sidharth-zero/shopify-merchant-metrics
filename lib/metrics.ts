@@ -50,3 +50,12 @@ export function revenueByWeek(items: LineItem[], start: string, end: string): { 
   for (const i of ordered(items, start, end)) weeks[mondayOf(i.orderDate)] = (weeks[mondayOf(i.orderDate)] ?? 0) + i.lineTotal;
   return Object.entries(weeks).sort(([a], [b]) => a.localeCompare(b)).map(([week, revenue]) => ({ week, revenue: Math.round(revenue * 100) / 100 }));
 }
+
+export function repeatCustomerRateByMonth(items: LineItem[], start: string, end: string): { month: string; repeatRatePercent: number }[] {
+  const months = [...new Set(ordered(items, start, end).map((i) => i.orderDate.slice(0, 7)))].sort();
+  return months.map((month) => {
+    const from = month + "-01" < start ? start : month + "-01";
+    const to = month + "-31" > end ? end : month + "-31";
+    return { month, repeatRatePercent: Math.round(repeatCustomerRate(items, from, to) * 10) / 10 };
+  });
+}

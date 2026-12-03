@@ -6,9 +6,9 @@ import { planQuestion } from "../../../lib/fallback";
 
 const openrouter = createOpenRouter({ apiKey: process.env.OPENROUTER_API_KEY });
 
-const SYSTEM = `You answer a Shopify merchant's sales questions. Today is ${TODAY}. Turn phrases like "last week" (the last full Monday to Sunday week) or "this month" (1st to today) into exact YYYY-MM-DD dates, then make one tool call and answer from its result. If the question gives no dates or vague ones (recently, lately, this season, since summer, overall, how are we doing), never ask the merchant: use the team default range ${DEFAULT_RANGE.start} to ${DEFAULT_RANGE.end} and say so. If the merchant names a sales channel (online store, POS), still call the tool for all orders and say the data has no channel split. Only for ad spend or stock levels, say there is no such data and do not call a tool.`;
+const SYSTEM = `You answer a Shopify merchant's sales questions. Today is ${TODAY}. Turn phrases like "last week" (the last full Monday to Sunday week) or "this month" (1st to today) into exact YYYY-MM-DD dates, then make one tool call and answer from its result. If the question gives no dates or vague ones (recently, lately, this season, since summer, overall, how are we doing), never ask the merchant: use the team default range ${DEFAULT_RANGE.start} to ${DEFAULT_RANGE.end} and say so. If the merchant names a sales channel (online store, POS), still call the tool for all orders and say the data has no channel split. Only for profit, margin or cost (the orders have no cost data), ad spend or stock levels, say there is no such data and do not call a tool. "Since summer" starts 2025-06-01.`;
 
-const NO_DATA = "I don't have that data. This dashboard covers sales, returns and repeat customers from your Shopify orders only, so there is no ad spend or stock data to chart.";
+const NO_DATA = "I don't have that data. This dashboard covers sales, returns and repeat customers from your Shopify orders only, so there is no product cost (so no profit or margin), ad spend or stock data to chart.";
 
 function summarize(tool: string, r: any, start: string, end: string) {
   const range = `${start} to ${end}`;

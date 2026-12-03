@@ -1,7 +1,7 @@
 import { tool } from "ai";
 import { z } from "zod";
 import { loadOrders } from "./orders";
-import { averageOrderValue, revenueByWeek, orderCount, repeatCustomerRate, returnRate, returnsByProduct, totalRevenue, unitsSoldByProduct } from "./metrics";
+import { averageOrderValue, repeatCustomerRateByMonth, revenueByWeek, orderCount, repeatCustomerRate, returnRate, returnsByProduct, totalRevenue, unitsSoldByProduct } from "./metrics";
 
 export const CATEGORIES = ["Outerwear", "Knitwear", "Tops", "Bottoms", "Accessories"] as const;
 export const CHANNELS = ["Online Store", "Point of Sale", "Shop app", "Instagram"] as const;
@@ -50,6 +50,9 @@ export const merchantTools = {
     description:
       "Use when a merchant asks how many buyers came back, how loyal customers are, or what share are repeat buyers in a period. A repeat customer has 2 or more separate orders in the range, out of everyone who ordered at least once.",
     parameters: range,
-    execute: async ({ startDate, endDate, ...filters }) => ({ filters, repeatCustomerRatePercent: repeatCustomerRate(filtered(filters), startDate, endDate) }),
+    execute: async ({ startDate, endDate, ...filters }) => {
+      const items = filtered(filters);
+      return { filters, repeatCustomerRatePercent: repeatCustomerRate(items, startDate, endDate), byMonth: repeatCustomerRateByMonth(items, startDate, endDate) };
+    },
   }),
 };

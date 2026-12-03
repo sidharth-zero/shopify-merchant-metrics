@@ -17,7 +17,7 @@ const CHANNEL_WORDS: [RegExp, string][] = [
 const firstMatch = (q: string, words: [RegExp, string][]) => words.find(([re]) => re.test(q))?.[1];
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
-const HOLIDAYS: Record<string, string> = { "labor day": "2025-09-01" };
+const HOLIDAYS: Record<string, string> = { "labor day": "2025-09-01", summer: "2025-06-01" };
 const year = TODAY.slice(0, 4);
 
 function monthRange(i: number) {
@@ -39,7 +39,7 @@ export function pickDates(q: string) {
 }
 
 export function pickTool(q: string): ToolName | null {
-  if (/ad spend|\bads?\b|stock|inventory/.test(q)) return null;
+  if (/ad spend|\bads?\b|stock|inventory|profit|margin|\bcosts?\b/.test(q)) return null;
   if (/repeat|twice|loyal|came back again/.test(q)) return "repeatCustomers";
   if (/\bsales\b|revenue/.test(q)) return "sales";
   if (/return|came back|refund/.test(q)) return "returns";

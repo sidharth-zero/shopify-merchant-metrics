@@ -60,7 +60,14 @@ function ToolChart({ toolName, result }: { toolName: string; result: any }) {
       </>
     );
   if (toolName === "repeatCustomers")
-    return <Card label="Repeat customers" value={`${result.repeatCustomerRatePercent.toFixed(1)}%`} />;
+    return (
+      <>
+        <Card label="Repeat customers" value={`${result.repeatCustomerRatePercent.toFixed(1)}%`} />
+        {result.byMonth?.length > 1 && (
+          <BarWithTable data={result.byMonth.map((m: { month: string; repeatRatePercent: number }) => ({ name: m.month, value: m.repeatRatePercent }))} />
+        )}
+      </>
+    );
   return (
     <>
       <div className="cards">
