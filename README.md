@@ -52,3 +52,22 @@ Open /dashboard. Type a question or click an example chip. The page posts to /ap
 - Orders, average order value, return rate, repeat customer rate: metrics cards, one number for the range.
 
 While a tool call streams, a skeleton card (Drawing your chart...) shows in its place. Data source: data/orders.csv through lib/tools.ts.
+
+## Live deploy (stage 4)
+Claude Code deployment instruction, quoted:
+
+> Deploy this repo, shopify-merchant-metrics, to Vercel with the Vercel CLI. Link it to the existing Vercel project of the same name, confirm OPENROUTER_API_KEY and OPENROUTER_MODEL exist in Production env with vercel env ls, never print the key, run vercel --prod, then open the /dashboard URL without signing in and ask it the winter jacket returns question. Quote this instruction in the README.
+
+Deployment Protection is off so /dashboard opens without signing in. Vague or missing dates use the team default range: the last 30 days ending 2025-10-26.
+
+### Acceptance results (tool answers from lib/tools.ts on data/orders.csv)
+| Question | Tool | Range | Answer |
+|---|---|---|---|
+| AQ-01 | sales | 2025-09-27..2025-10-26 | revenue $2079.05, 12 orders |
+| AQ-02 | sales (units) | 2025-09-27..2025-10-26 | {"Alpine Down Parka":4,"Wool Beanie":4,"Northridge Insulated Jacket":3,"Cable Knit Cardigan":1,"Leather Gloves":2,"Selvedge Slim Jeans":2,"Organic Cotton Tee":1,"Merino Crew Sweater":2,"Utility Chino":1} |
+| AQ-03 | returns | 2025-10-20..2025-10-26 | {"Alpine Down Parka":3,"Northridge Insulated Jacket":1} |
+| AQ-04 | repeatCustomers | 2025-06-21..2025-10-26 | 6.7% |
+| AQ-05 | sales + returns | 2025-10-20..2025-10-26 | revenue $543.50; returns {"Alpine Down Parka":3,"Northridge Insulated Jacket":1} |
+| AQ-07 | none (out of scope) | - | No ad spend data: clear message, no chart |
+
+Winter jacket returns last week (AQ-03): Alpine Down Parka 3, Northridge Insulated Jacket 1.
