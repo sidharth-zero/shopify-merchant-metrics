@@ -14,5 +14,5 @@ export async function POST(req: Request) {
     tools: merchantTools,
     maxSteps: 2,
   });
-  return result.toDataStreamResponse();
+  return result.toDataStreamResponse({ getErrorMessage: (e) => (e instanceof Error ? e.message : String(e)) });
 }
