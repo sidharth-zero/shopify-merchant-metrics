@@ -22,13 +22,13 @@ export function unitsSoldByProduct(items: LineItem[], start: string, end: string
 
 export function returnsByProduct(items: LineItem[], start: string, end: string): Record<string, number> {
   const out: Record<string, number> = {};
-  for (const i of items.filter((x) => x.returned && inRange(x.returnDate, start, end))) out[i.productTitle] = (out[i.productTitle] ?? 0) + i.quantity;
+  for (const i of ordered(items, start, end).filter((x) => x.returned)) out[i.productTitle] = (out[i.productTitle] ?? 0) + i.quantity;
   return out;
 }
 
 export const returnRate = (items: LineItem[], start: string, end: string) => {
   const sold = ordered(items, start, end).reduce((s, i) => s + i.quantity, 0);
-  const back = ordered(items, start, end).filter((i) => i.returned).reduce((s, i) => s + i.quantity, 0);
+  const back = Object.values(returnsByProduct(items, start, end)).reduce((s, n) => s + n, 0);
   return sold === 0 ? 0 : (back / sold) * 100;
 };
 
