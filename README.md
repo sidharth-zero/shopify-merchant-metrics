@@ -2,6 +2,8 @@
 
 Metric functions over a Shopify store's order history (May to October 2025), so a model can answer merchant questions such as "how many jackets came back last week?".
 
+Prompt used to build it: `PROMPT.md`.
+
 Data: `data/orders.csv`, one row per line item, with order and return dates.
 
 ## Metrics (each takes `start` and `end`, inclusive ISO dates)
