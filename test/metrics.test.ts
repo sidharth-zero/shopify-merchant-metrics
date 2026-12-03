@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { loadOrders } from "../lib/orders";
 import { resolveDates } from "../lib/dates";
-import { orderCount, totalRevenue, repeatCustomerRate, revenueByWeek } from "../lib/metrics";
+import { orderCount, totalRevenue, repeatCustomerRate, revenueByWeek, returnRate } from "../lib/metrics";
 
 const items = loadOrders(join(__dirname, "..", "data", "orders.csv"));
 
@@ -27,4 +27,12 @@ test("revenueByWeek sums to total revenue", () => {
   const weeks = revenueByWeek(items, "2025-09-27", "2025-10-26");
   const sum = weeks.reduce((s, w) => s + w.revenue, 0);
   assert.ok(Math.abs(sum - totalRevenue(items, "2025-09-27", "2025-10-26")) < 0.05);
+});
+
+test("returnRate never passes 100%", () => {
+  const items = loadOrders();
+  for (const [s, e] of [["2025-10-20", "2025-10-26"], ["2025-09-27", "2025-10-26"], ["2025-05-01", "2025-10-27"]]) {
+    const r = returnRate(items, s, e);
+    assert.ok(r >= 0 && r <= 100, `${s}..${e} gave ${r}`);
+  }
 });

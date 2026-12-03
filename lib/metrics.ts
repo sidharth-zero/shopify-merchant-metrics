@@ -28,7 +28,7 @@ export function returnsByProduct(items: LineItem[], start: string, end: string):
 
 export const returnRate = (items: LineItem[], start: string, end: string) => {
   const sold = ordered(items, start, end).reduce((s, i) => s + i.quantity, 0);
-  const back = Object.values(returnsByProduct(items, start, end)).reduce((s, n) => s + n, 0);
+  const back = ordered(items, start, end).filter((i) => i.returned).reduce((s, i) => s + i.quantity, 0);
   return sold === 0 ? 0 : (back / sold) * 100;
 };
 
