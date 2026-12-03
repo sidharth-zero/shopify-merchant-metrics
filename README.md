@@ -13,8 +13,8 @@ Data: `data/orders.csv`, one row per line item, with order and return dates.
 | `orderCount` | distinct `order_id` in range |
 | `averageOrderValue` | revenue / orders |
 | `unitsSoldByProduct` | sum of `quantity` per product |
-| `returnsByProduct` | returned units per product, from orders placed in the range |
-| `returnRate` | units ordered in the range and later returned / units ordered in the range x 100 (never above 100%); `returnsByProduct` counts the same returned units, so the chart and the rate always agree |
+| `returnsByProduct` | returned units per product that came back in the range (by `return_date`), for "what came back last week" |
+| `returnRate` | units ordered in the range and later returned / units ordered in the range x 100 (never above 100%): the share of the range's own orders that were later returned, so it never mixes return dates with order dates |
 | `repeatCustomerRate` | customers with 2+ orders / customers with 1+ order x 100 |
 
 ## Date rules (`lib/dates.ts`)
