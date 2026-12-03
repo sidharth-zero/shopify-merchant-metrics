@@ -12,3 +12,6 @@ Add a resolveDates helper with today = 2025-10-31:
 Add unit tests for the date rules and the metrics.
 
 Write a README that explains each metric, its formula and the date rules, then commit and push everything to a new public GitHub repo and give me the link.
+
+## Stage 2 prompt (chat route)
+In the shopify-merchant-metrics Next.js repo, add app/api/chat/route.ts using the Vercel AI SDK streamText with the OpenRouter provider. Read OPENROUTER_API_KEY and OPENROUTER_MODEL from env on the server only. Register three tools (returns, sales, repeatCustomers) with merchant-worded descriptions and zod inputs startDate and endDate. The system prompt says today is 2025-10-31 and turns phrases like "last week" into exact dates before one tool call. Stream the answer back. Add .env.example, update the README with setup and example questions, put this prompt in PROMPT.md, commit and push to the public GitHub repo.

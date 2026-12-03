@@ -28,3 +28,18 @@ npm install
 npm test
 npm run dev
 ```
+
+## Chart chat route (`app/api/chat/route.ts`)
+A streaming chat route (Vercel AI SDK `streamText`, OpenRouter free model) with three tools in `lib/tools.ts`:
+- `returns`: which products came back, by return date.
+- `sales`: revenue, orders, average order value, units by product, by order date. Never used for returns.
+- `repeatCustomers`: share of buyers with 2+ separate orders.
+
+The system prompt fixes today at 2025-10-31, turns "last week" / "this month" into exact dates, then makes one tool call.
+
+### Setup
+1. Create a key at openrouter.ai (Settings > Keys).
+2. `cp .env.example .env.local` and set `OPENROUTER_API_KEY` (and `OPENROUTER_MODEL` if you want another free model). `.env.local` is git-ignored; the key is read only on the server.
+3. `npm install && npm run dev`, then POST `{ "messages": [{ "role": "user", "content": "Which parkas had the most returns from Sept 1 through last Sunday?" }] }` to `/api/chat`.
+
+Example questions come from `data/report_requests_oct27.csv` (Merchant Question column).
