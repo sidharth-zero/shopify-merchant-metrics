@@ -31,6 +31,8 @@ function pickModels(oidcToken: string | null) {
   return models;
 }
 
+const errors: string[] = [];
+
 async function answerWithModels(ds: DataStreamWriter, messages: any[], oidcToken: string | null) {
   let lastError: unknown;
   for (const model of pickModels(oidcToken)) {
@@ -38,6 +40,7 @@ async function answerWithModels(ds: DataStreamWriter, messages: any[], oidcToken
       return await answerWithModel(ds, messages, model);
     } catch (e) {
       lastError = e;
+      errors.push(e instanceof Error ? `${e.message} ${(e as any).responseBody ?? ""}`.slice(0, 300) : String(e));
     }
   }
   throw lastError;
@@ -80,6 +83,7 @@ export async function POST(req: Request) {
         console.error("model unavailable, using rules", e instanceof Error ? e.message : e);
         await answerWithRules(ds, question);
       }
+      if (errors.length) ds.writeMessageAnnotation({ modelErrors: errors.splice(0) });
       ds.write(formatDataStreamPart("finish_message", { finishReason: "stop" }));
     },
   });
