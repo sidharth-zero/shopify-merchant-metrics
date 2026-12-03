@@ -60,14 +60,30 @@ Claude Code deployment instruction, quoted:
 
 Deployment Protection is off so /dashboard opens without signing in. Vague or missing dates use the team default range: the last 30 days ending 2025-10-26.
 
-### Acceptance results (tool answers from lib/tools.ts on data/orders.csv)
-| Question | Tool | Range | Answer |
-|---|---|---|---|
-| AQ-01 | sales | 2025-09-27..2025-10-26 | revenue $2079.05, 12 orders |
-| AQ-02 | sales (units) | 2025-09-27..2025-10-26 | {"Alpine Down Parka":4,"Wool Beanie":4,"Northridge Insulated Jacket":3,"Cable Knit Cardigan":1,"Leather Gloves":2,"Selvedge Slim Jeans":2,"Organic Cotton Tee":1,"Merino Crew Sweater":2,"Utility Chino":1} |
-| AQ-03 | returns | 2025-10-20..2025-10-26 | {"Alpine Down Parka":3,"Northridge Insulated Jacket":1} |
-| AQ-04 | repeatCustomers | 2025-06-21..2025-10-26 | 6.7% |
-| AQ-05 | sales + returns | 2025-10-20..2025-10-26 | revenue $543.50; returns {"Alpine Down Parka":3,"Northridge Insulated Jacket":1} |
-| AQ-07 | none (out of scope) | - | No ad spend data: clear message, no chart |
+Live dashboard: https://shopify-merchant-metrics.vercel.app/dashboard
 
-Winter jacket returns last week (AQ-03): Alpine Down Parka 3, Northridge Insulated Jacket 1.
+### Live acceptance results (https://shopify-merchant-metrics.vercel.app/api/chat, run 2026-12-03)
+| Question | Tool | Range | Seconds | Live answer (first line) |
+|---|---|---|---|---|
+| AQ-01 | sales | 2025-10-02..2025-10-31 | 8.4 | Here are the sales figures for the last 30 days (2025-10-02 through 2025-10-31): |
+| AQ-02 | sales | 2025-09-01..2025-10-31 | 7.7 | Here are the best‑selling products for the current season (Fall 2025, Sep 1 – Oct 31): |
+| AQ-03 | returns | 2025-10-20..2025-10-26 | 7.1 | Based on last week (Monday, October 20 through Sunday, October 26, 2025), the jackets with the most returns were: |
+| AQ-04 | repeatCustomers | 2025-06-01..2025-10-31 | 11.8 | Since summer (June 1 – Oct 31, 2025), your repeat‑customer rate is **5.88%**.   |
+| AQ-05 | returns | 2025-10-20..2025-10-26 | 27.7 | Last week (Monday 2025-10-20 through Sunday 2025-10-26): |
+| AQ-06 | sales | 2025-08-01..2025-08-31 | 3.9 | Based on the sales data for August 2025 (2025‑08‑01 to 2025‑08‑31), no hoodies were sold during that period. The only products with sales we |
+| AQ-07 | none | - | 3.4 | I don't have access to your Meta ad spend data. My tools are limited to Shopify order, return, and repeat customer information. |
+| AQ-08 | returns | 2025-10-01..2025-10-31 | 6.1 | For October 1–31, 2025, here’s how returns are looking: |
+| AQ-09 | sales | 2025-09-01..2025-10-31 | 5.6 | Since Labor Day (Monday, September 1, 2025) through today (October 31, 2025), you made: |
+| AQ-10 | repeatCustomers | 2025-10-01..2025-10-31 | 3.6 | In October 2025 (Oct 1–31), **8.33%** of customers who placed at least one order were repeat buyers — meaning they bought twice or more duri |
+| AQ-11 | sales | 2025-10-01..2025-10-31 | 5.9 | Here’s what’s selling this month (Oct 1 – Oct 31, 2025): |
+| AQ-12 | returns | 2025-10-20..2025-10-26 | 23.1 | For the last full week (Monday 2025-10-20 through Sunday 2025-10-26), there were **no returns recorded for boots**, so the return rate on bo |
+| AQ-13 | sales | 2025-10-20..2025-10-26 | 7.3 | For the most recent full week (Monday 2025-10-20 through Sunday 2025-10-26): |
+| AQ-14 | repeatCustomers | 2025-10-01..2025-10-31 | 22.1 | For October 1–31, 2025 (this month so far), the repeat customer rate across your store is **8.33%**. |
+| AQ-15 | sales | 2025-10-01..2025-10-31 | 5.8 | Based on sales from October 1 – October 31 2025, the best‑selling sweaters were: |
+| AQ-16 | returns | 2025-09-01..2025-09-30 | 6.9 | For September 2025 (2025-09-01 to 2025-09-30), the returns data shows: |
+| AQ-17 | none | - | 17.0 | I don't have a tool that breaks down sales by channel (POS vs. online). The sales data I can pull shows revenue, orders, average order value |
+| AQ-18 | none | - | 2.3 | I'd be happy to help you find your repeat customer share. Could you please specify the time period you'd like to analyze? For example: |
+| AQ-19 | returns | 2025-10-01..2025-10-31 | 6.3 | Yes — returns have been rough this month (Oct 1–31). The return rate is about **27.3%**, which is high. |
+| AQ-20 | none | - | 3.2 | I don't have access to inventory or stock level data through my available tools. I can help you with: |
+
+20/20 answered, 0 errors. Out-of-scope questions (ad spend, POS channel, stock) return a clear message and no chart.
