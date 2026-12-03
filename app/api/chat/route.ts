@@ -41,10 +41,10 @@ async function answerWithModel(ds: DataStreamWriter, messages: any[]) {
 async function answerWithRules(ds: DataStreamWriter, question: string) {
   const plan = planQuestion(question);
   if (!plan.tool) return ds.write(formatDataStreamPart("text", `${NO_DATA} (rule-based fallback)`));
-  const args = { startDate: plan.startDate, endDate: plan.endDate };
-  const result = await merchantTools[plan.tool].execute(args, { toolCallId: "fallback", messages: [] });
-  writeCall(ds, "fallback", plan.tool, args, result);
-  ds.write(formatDataStreamPart("text", `${summarize(plan.tool, result, plan.startDate, plan.endDate)} (rule-based fallback)`));
+  const { tool, ...args } = plan;
+  const result = await merchantTools[tool].execute(args as any, { toolCallId: "fallback", messages: [] });
+  writeCall(ds, "fallback", tool, args, result);
+  ds.write(formatDataStreamPart("text", `${summarize(tool, result, plan.startDate, plan.endDate)} (rule-based fallback)`));
 }
 
 export async function POST(req: Request) {

@@ -1,7 +1,20 @@
 import { DEFAULT_RANGE, TODAY, resolveDates } from "./dates";
 
 export type ToolName = "sales" | "returns" | "repeatCustomers";
-export interface Plan { tool: ToolName | null; startDate: string; endDate: string }
+export interface Plan { tool: ToolName | null; startDate: string; endDate: string; productCategory?: string; salesChannel?: string }
+
+const CATEGORY_WORDS: [RegExp, string][] = [
+  [/jacket|jaket|parka|puffer|coat|vest|outerwear/, "Outerwear"],
+  [/sweater|cardigan|knit/, "Knitwear"],
+  [/\btees?\b|t-shirt|hoodie|tops?\b/, "Tops"],
+  [/jeans|chino|pants|bottoms/, "Bottoms"],
+  [/beanie|scarf|scarves|glove|accessor/, "Accessories"],
+];
+const CHANNEL_WORDS: [RegExp, string][] = [
+  [/online store only|online only/, "Online Store"],
+  [/\bpos only|point of sale only/, "Point of Sale"],
+];
+const firstMatch = (q: string, words: [RegExp, string][]) => words.find(([re]) => re.test(q))?.[1];
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const HOLIDAYS: Record<string, string> = { "labor day": "2025-09-01" };
@@ -36,5 +49,10 @@ export function pickTool(q: string): ToolName | null {
 export function planQuestion(question: string): Plan {
   const q = question.toLowerCase();
   const { start, end } = pickDates(q);
-  return { tool: pickTool(q), startDate: start, endDate: end };
+  const plan: Plan = { tool: pickTool(q), startDate: start, endDate: end };
+  const productCategory = firstMatch(q, CATEGORY_WORDS);
+  const salesChannel = firstMatch(q, CHANNEL_WORDS);
+  if (productCategory) plan.productCategory = productCategory;
+  if (salesChannel) plan.salesChannel = salesChannel;
+  return plan;
 }

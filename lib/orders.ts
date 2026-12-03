@@ -7,6 +7,8 @@ export interface LineItem {
   customerId: string;
   productId: string;
   productTitle: string;
+  category: string;
+  channel: string;
   quantity: number;
   lineTotal: number;
   returned: boolean;
@@ -22,6 +24,8 @@ export function loadOrders(path = join(process.cwd(), "data", "orders.csv")): Li
     customerId: c[col("customer_id")],
     productId: c[col("product_id")],
     productTitle: c[col("product_title")],
+    category: c[col("product_category")],
+    channel: c[col("sales_channel")],
     quantity: Number(c[col("quantity")]),
     lineTotal: Number(c[col("line_total")]),
     returned: c[col("returned")] === "true",
