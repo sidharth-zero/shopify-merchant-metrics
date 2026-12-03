@@ -52,7 +52,10 @@ function ToolChart({ toolName, result }: { toolName: string; result: any }) {
   if (toolName === "returns")
     return (
       <>
-        <Card label="Return rate" value={`${result.returnRatePercent.toFixed(1)}%`} />
+        <div className="cards">
+          <Card label="Units returned in these dates" value={String(Object.values(result.byProduct as Record<string, number>).reduce((s, n) => s + n, 0))} />
+          <Card label="Share of these dates' orders later returned" value={`${result.returnRatePercent.toFixed(1)}%`} />
+        </div>
         <BarWithTable data={rows(result.byProduct)} />
       </>
     );

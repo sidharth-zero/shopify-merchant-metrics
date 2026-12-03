@@ -12,7 +12,10 @@ const NO_DATA = "I don't have that data. This dashboard covers sales, returns an
 
 function summarize(tool: string, r: any, start: string, end: string) {
   const range = `${start} to ${end}`;
-  if (tool === "returns") return `Returns ${range}: ${r.returnRatePercent.toFixed(1)}% return rate.`;
+  if (tool === "returns") {
+    const units = Object.values(r.byProduct as Record<string, number>).reduce((s, n) => s + n, 0);
+    return `Returns ${range}: ${units} units came back. ${r.returnRatePercent.toFixed(1)}% of the orders placed in these dates were later returned.`;
+  }
   if (tool === "repeatCustomers") return `Repeat customers ${range}: ${r.repeatCustomerRatePercent.toFixed(1)}% of buyers ordered twice or more.`;
   return `Sales ${range}: $${r.revenue.toFixed(2)} revenue from ${r.orders} orders.`;
 }
